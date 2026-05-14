@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Personal de Mayordomía</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e3a8a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 1.5rem;
+        }
+
+        /* Custom Radio Buttons */
+        .rating-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rating-btn input[type="radio"] {
+            display: none;
+        }
+
+        .rating-btn span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .rating-btn:hover span {
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .rating-btn input[type="radio"]:checked + span {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-container {
+            display: none;
+        }
+        
+        .step-container.active {
+            display: block;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 items-center justify-center">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-3xl mx-auto glass-card p-6 md:p-12 relative overflow-hidden fade-in mt-10 mb-10">
+        
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-blue-500 opacity-10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-indigo-600 opacity-20 blur-3xl pointer-events-none"></div>
+
+        <!-- INTRO SCREEN -->
+        <div id="step-intro" class="step-container active text-center slide-up">
+            <div class="w-20 h-20 mx-auto bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-blue-400/30">
+                <i class="fa-solid fa-seedling text-4xl text-blue-400"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-200 to-blue-500">
+                Diagnóstico Personal de Mayordomía
+            </h1>
+            <p class="text-slate-300 mb-8 text-lg md:text-xl font-light">
+                Este diagnóstico no busca condenar. Busca ayudarte a ver con claridad dónde comenzar a crecer.
+            </p>
+            
+            <div class="bg-slate-800/50 rounded-xl p-6 mb-8 text-left border border-slate-700/50">
+                <h3 class="font-semibold mb-3 text-blue-300">Instrucciones:</h3>
+                <p class="text-sm text-slate-300 mb-2">Califica cada afirmación de manera honesta:</p>
+                <ul class="text-sm text-slate-400 space-y-2">
+                    <li><span class="font-bold text-white">1</span> = Nunca o casi nunca</li>
+                    <li><span class="font-bold text-white">2</span> = Pocas veces</li>
+                    <li><span class="font-bold text-white">3</span> = A veces</li>
+                    <li><span class="font-bold text-white">4</span> = Frecuentemente</li>
+                    <li><span class="font-bold text-white">5</span> = De manera constante</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="group relative px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                <span>Comenzar Evaluación</span>
+                <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- QUIZ CONTAINER -->
+        <div id="quiz-container" class="hidden">
+            <!-- Progress -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm text-slate-400 mb-2 font-medium">
+                    <span id="progress-text">Sección 1 de 8</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-400 progress-bar w-0"></div>
+                </div>
+            </div>
+
+            <!-- Dynamic Question Form -->
+            <form id="quiz-form">
+                <div id="sections-wrapper">
+                    <!-- Sections will be injected here by JS -->
+                </div>
+                
+                <div class="mt-10 flex justify-between items-center">
+                    <button type="button" id="prev-btn" onclick="prevSection()" class="hidden px-6 py-3 rounded-full border border-slate-600 text-slate-300 hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                    </button>
+                    <button type="button" id="next-btn" onclick="nextSection()" class="ml-auto px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full transition-all duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                        Siguiente <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                    <button type="button" id="submit-btn" onclick="showResults()" class="hidden ml-auto px-8 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                        Ver Resultados <i class="fa-solid fa-check ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="step-results" class="hidden text-center slide-up">
+            <h2 class="text-3xl font-bold mb-2">Tu Resultado</h2>
+            <p class="text-slate-400 mb-8">Has completado el diagnóstico con éxito.</p>
+            
+            <div class="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"></circle>
+                    <circle id="score-circle" cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="283" class="transition-all duration-1000 ease-out"></circle>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#60a5fa" />
+                            <stop offset="100%" stop-color="#34d399" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="final-score" class="text-5xl font-bold text-white">0</span>
+                    <span class="text-xs text-slate-400 mt-1">de 120 pts</span>
+                </div>
+            </div>
+
+            <div id="result-message" class="bg-slate-800/60 rounded-2xl p-6 md:p-8 border border-slate-700/50 shadow-xl mb-8">
+                <!-- Result title and text injected via JS -->
+            </div>
+
+            <button onclick="location.reload()" class="text-slate-400 hover:text-white underline transition-colors text-sm">
+                Volver a hacer el diagnóstico
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const formStructure = [
+            {
+                title: "Dios como dueño",
+                icon: "fa-crown",
+                questions: [
+                    "Reconozco que mi vida pertenece a Dios.",
+                    "Tomo decisiones considerando la voluntad de Dios.",
+                    "Vivo consciente de que rendiré cuentas delante de Él."
+                ]
+            },
+            {
+                title: "Corazón",
+                icon: "fa-heart",
+                questions: [
+                    "Reviso mis motivaciones antes de actuar.",
+                    "Permito que Dios confronte mis prioridades.",
+                    "Identifico cuando el miedo, el orgullo o la comodidad gobiernan mis decisiones."
+                ]
+            },
+            {
+                title: "Iglesia local",
+                icon: "fa-church",
+                questions: [
+                    "Me congrego con constancia.",
+                    "Me entiendo como parte responsable de mi iglesia.",
+                    "Busco edificar y no solo recibir."
+                ]
+            },
+            {
+                title: "Raíces",
+                icon: "fa-tree",
+                questions: [
+                    "Permanezco en procesos sanos aunque sean incómodos.",
+                    "Recibo corrección con humildad.",
+                    "Distingo entre dirección de Dios y escape emocional."
+                ]
+            },
+            {
+                title: "Tiempo y crecimiento",
+                icon: "fa-hourglass-half",
+                questions: [
+                    "Aparto tiempo para buscar a Dios.",
+                    "Estoy creciendo de manera intencional.",
+                    "Mi agenda refleja mis prioridades espirituales."
+                ]
+            },
+            {
+                title: "Dones y servicio",
+                icon: "fa-hand-holding-heart",
+                questions: [
+                    "Reconozco dones o capacidades que Dios me dio.",
+                    "Uso lo que recibí para servir a otros.",
+                    "Cuido que mi influencia edifique."
+                ]
+            },
+            {
+                title: "Recursos",
+                icon: "fa-coins",
+                questions: [
+                    "Administro mis recursos con orden.",
+                    "Honro a Dios con mis recursos.",
+                    "Practico generosidad sin manipulación ni presión."
+                ]
+            },
+            {
+                title: "Familia, trabajo y legado",
+                icon: "fa-users",
+                questions: [
+                    "Mi fe se refleja en mi casa.",
+                    "Trabajo o estudio con integridad.",
+                    "Estoy sembrando fruto en otros."
+                ]
+            }
+        ];
+
+        let currentSectionIndex = 0;
+        let userAnswers = {};
+
+        // Build the DOM dynamically
+        function buildForm() {
+            const wrapper = document.getElementById('sections-wrapper');
+            let qCounter = 1;
+
+            formStructure.forEach((section, sIndex) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = `step-container slide-up ${sIndex === 0 ? 'active' : ''}`;
+                sectionDiv.id = `section-${sIndex}`;
+
+                let html = `
+                    <div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-700/50">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 border border-blue-500/30">
+                            <i class="fa-solid ${section.icon} text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-white tracking-wide">${section.title}</h2>
+                    </div>
+                    <div class="space-y-8">
+                `;
+
+                section.questions.forEach((q, qIndex) => {
+                    const questionId = `q${qCounter}`;
+                    html += `
+                        <div class="bg-white/5 rounded-xl p-5 border border-white/5 hover:border-blue-500/30 transition-colors">
+                            <p class="text-lg mb-4 text-slate-100 font-light">${qCounter}. ${q}</p>
+                            <div class="flex justify-between items-center max-w-lg mx-auto">
+                                <div class="text-xs text-slate-400 hidden sm:block w-16 text-right mr-2">Nunca</div>
+                                <div class="flex justify-between w-full sm:w-auto gap-2 md:gap-4">
+                    `;
+                    
+                    for(let i=1; i<=5; i++){
+                        html += `
+                            <label class="rating-btn">
+                                <input type="radio" name="${questionId}" value="${i}" onchange="checkSectionComplete(${sIndex})">
+                                <span>${i}</span>
+                            </label>
+                        `;
+                    }
+
+                    html += `
+                                </div>
+                                <div class="text-xs text-slate-400 hidden sm:block w-16 text-left ml-2">Siempre</div>
+                            </div>
+                        </div>
+                    `;
+                    qCounter++;
+                });
+
+                html += `</div>`;
+                sectionDiv.innerHTML = html;
+                wrapper.appendChild(sectionDiv);
+            });
+            updateUI();
+        }
+
+        function startQuiz() {
+            document.getElementById('step-intro').classList.remove('active');
+            document.getElementById('step-intro').classList.add('hidden');
+            
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.classList.remove('hidden');
+            quizContainer.classList.add('slide-up');
+            
+            buildForm();
+            checkSectionComplete(0);
+        }
+
+        function updateUI() {
+            // Update Progress
+            const totalSections = formStructure.length;
+            const progressPercent = ((currentSectionIndex) / totalSections) * 100;
+            
+            document.getElementById('progress-text').innerText = `Sección ${currentSectionIndex + 1} de ${totalSections}`;
+            document.getElementById('progress-percent').innerText = `${Math.round(progressPercent)}%`;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Hide all sections
+            document.querySelectorAll('.step-container').forEach(el => {
+                if(el.id.startsWith('section-')){
+                    el.classList.remove('active');
+                }
+            });
+
+            // Show current
+            document.getElementById(`section-${currentSectionIndex}`).classList.add('active');
+
+            // Buttons visibility
+            document.getElementById('prev-btn').style.display = currentSectionIndex > 0 ? 'block' : 'none';
+            
+            if (currentSectionIndex === totalSections - 1) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'block';
+            } else {
+                document.getElementById('next-btn').style.display = 'block';
+                document.getElementById('submit-btn').style.display = 'none';
+            }
+
+            checkSectionComplete(currentSectionIndex);
+            
+            // Scroll to top of card smoothly
+            document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function checkSectionComplete(sectionIndex) {
+            const sectionDiv = document.getElementById(`section-${sectionIndex}`);
+            const radioGroups = sectionDiv.querySelectorAll('div.flex.justify-between.w-full');
+            let allAnswered = true;
+
+            radioGroups.forEach(group => {
+                const inputs = group.querySelectorAll('input[type="radio"]');
+                const isChecked = Array.from(inputs).some(radio => radio.checked);
+                if (!isChecked) allAnswered = false;
+            });
+
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if(allAnswered) {
+                nextBtn.removeAttribute('disabled');
+                submitBtn.removeAttribute('disabled');
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.setAttribute('disabled', 'true');
+                submitBtn.setAttribute('disabled', 'true');
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function nextSection() {
+            if (currentSectionIndex < formStructure.length - 1) {
+                currentSectionIndex++;
+                updateUI();
+            }
+        }
+
+        function prevSection() {
+            if (currentSectionIndex > 0) {
+                currentSectionIndex--;
+                updateUI();
+            }
+        }
+
+        function showResults() {
+            // Calculate total
+            let totalScore = 0;
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+            
+            for (let value of formData.values()) {
+                totalScore += parseInt(value);
+            }
+
+            // Determine interpretation
+            let interpretation = "";
+            let colorClass = "";
+            let title = "";
+            let icon = "";
+
+            if (totalScore >= 24 && totalScore <= 55) {
+                title = "Etapa de Inicio";
+                colorClass = "text-orange-400";
+                icon = "fa-seedling";
+                interpretation = "Te encuentras en una etapa de inicio o existe una necesidad de un reordenamiento profundo. Este es un momento excelente para poner nuevas bases; Dios recompensa los corazones dispuestos a aprender.";
+            } else if (totalScore >= 56 && totalScore <= 85) {
+                title = "Fundamentos en Desarrollo";
+                colorClass = "text-yellow-400";
+                icon = "fa-leaf";
+                interpretation = "Hay fundamentos visibles en tu vida, pero se requieren hábitos y compromisos más claros. Identifica en qué áreas (tiempo, finanzas, servicio) necesitas ser más intencional para ver el crecimiento.";
+            } else if (totalScore >= 86 && totalScore <= 105) {
+                title = "Avance Visible";
+                colorClass = "text-blue-400";
+                icon = "fa-tree";
+                interpretation = "Existe un avance claro y evidente, con áreas específicas por fortalecer. Sigue cultivando tu relación con Dios y puliendo los detalles donde sabes que Él te está llamando a un nivel mayor de excelencia.";
+            } else if (totalScore >= 106 && totalScore <= 120) {
+                title = "Madurez Creciente";
+                colorClass = "text-emerald-400";
+                icon = "fa-star";
+                interpretation = "Hay madurez creciente en tu vida de mayordomía. El desafío principal ahora es sostener este ritmo, multiplicar lo que Dios te ha dado y comenzar a formar intencionalmente a otros.";
+            }
+
+            // Hide quiz, show results
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultsScreen = document.getElementById('step-results');
+            resultsScreen.classList.remove('hidden');
+            
+            // Set Result content
+            document.getElementById('result-message').innerHTML = `
+                <div class="w-16 h-16 mx-auto bg-slate-700/50 rounded-full flex items-center justify-center mb-4">
+                    <i class="fa-solid ${icon} text-3xl ${colorClass}"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 ${colorClass}">${title}</h3>
+                <p class="text-slate-300 text-lg leading-relaxed">${interpretation}</p>
+            `;
+
+            // Animate Score Counting
+            animateValue("final-score", 0, totalScore, 1500);
+
+            // Animate SVG Circle (283 is the max dashoffset for circumference)
+            setTimeout(() => {
+                const circle = document.getElementById('score-circle');
+                const percent = totalScore / 120;
+                const offset = 283 - (283 * percent);
+                circle.style.strokeDashoffset = offset;
+                document.getElementById('progress-bar').style.width = '100%';
+            }, 100);
+            
+            document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Helper to animate numbers
+        function animateValue(id, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Ease out quad
+                const easeOut = progress * (2 - progress);
+                document.getElementById(id).innerHTML = Math.floor(easeOut * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+    </script>
+</body>
+</html>
